@@ -8,8 +8,9 @@
   },
   "scripts": {
     "test": "node tests",
+    "test:auth": "node --env-file=.env tests/authenticated.js",
     "fix": "eslint ./lib --fix",
-    "docs": "npx jsdoc ./lib/bangumi.js -d ./docs -t node_modules/minami --readme ./README.md"
+    "docs": "jsdoc ./lib/bangumi.js -d ./docs --readme ./README.md"
   },
   "repository": {
     "type": "git",
@@ -27,8 +28,7 @@
   "homepage": "https://github.com/markni/node-bangumi#readme",
   "devDependencies": {
     "eslint": "^8.45.0",
-    "jsdoc": "^3.6.5",
-    "minami": "^1.2.3"
+    "jsdoc": "^4.0.5"
   },
   "engines": {
     "node": ">=16.0.0"

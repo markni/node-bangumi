@@ -5,3 +5,7 @@ var Bangumi = require('../');
 var bgm = new Bangumi();
 
 assert(bgm && bgm.hasOwnProperty('options'));
+
+bgm.fetchSubject(8).catch(function (error) {
+  console.error(error);
+});

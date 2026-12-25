@@ -1,4 +1,4 @@
-A simple Node.js client library for legacy [Bangumi](https://bgm.tv) [REST API](https://github.com/bangumi/api/blob/master/open-api/api.yml).
+A simple Node.js client for the legacy [Bangumi](https://bgm.tv) REST API. See the [June 2018 API specification](https://github.com/bangumi/api/blob/c4e53dff354ced0af57cd68c0be931814ca46be2/open-api/api.yml) for the historical endpoint definitions.
 
 Installation
 -----------------------
@@ -9,17 +9,37 @@ Installation
 Getting Started
 -----------------------
 
-### Setup API
-	const Bangumi = require('bangumi');
-	const bgm = new Bangumi({
-        access_token: "fill in your access token here"
-	});
+### Public requests
+
+You can search, look up public subjects and user profiles, and fetch the calendar without an access token.
+
+```js
+const Bangumi = require('bangumi');
+const bgm = new Bangumi();
+bgm.fetchSubject(8).then(console.log).catch(console.error);
+```
+
+### Authenticated requests
+
+The following methods require a valid access token:
+
+- `fetchProgress()` reads viewing progress.
+- `fetchCollection()` reads the signed-in user's collection entry for a subject.
+- `createCollection()`, `updateEpStatus()`, and `updateWatchedEps()` change the signed-in user's collection or progress.
+
+Set the `BANGUMI_ACCESS_TOKEN` environment variable and pass it to the client:
+
+```js
+const Bangumi = require('bangumi');
+const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });
+bgm.fetchCollection(8).then(console.log).catch(console.error);
+```
 
 ### How to get and refresh access token
 
-This library currently does not handle token requests or renew. Please follow [these steps](https://github.com/bangumi/api/blob/master/docs-raw/How-to-Auth.md) to get your valid token.
+This library does not request or refresh tokens automatically. Follow [Bangumi's authentication guide](https://github.com/bangumi/api/blob/master/docs-raw/How-to-Auth.md) to obtain a token.
 
-Once you get a new token, it can be replaced live with
+To set or replace the token on an existing client, call `setAccessToken()`:
 
 ```
 bgm.setAccessToken(your_token);
@@ -53,4 +73,4 @@ bgm.setAccessToken(your_token);
 See [Releases](https://github.com/markni/node-bangumi/releases/)
 
 ### Documentation
-See [documentation site](http://markni.github.io/node-bangumi/) and [Bangumi API official docs](https://github.com/bangumi/api)
+See the [client documentation](https://markni.github.io/node-bangumi/) and [Bangumi's current API documentation](https://github.com/bangumi/api).
