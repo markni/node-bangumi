@@ -346,7 +346,10 @@
 
     <h5>Example</h5>
     
-    <pre class="prettyprint"><code>const Bangumi = require('bangumi');const bgm = new Bangumi({  access_token: "123456"});</code></pre>
+    <pre class="prettyprint"><code>const Bangumi = require('bangumi');
+const bgm = new Bangumi({
+  access_token: "123456"
+});</code></pre>
 
 
 
@@ -376,7 +379,7 @@
     
 
     
-    <h4 class="name" id="auth"><span class="type-signature"></span>auth<span class="signature">(params, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise}</span></h4>
+    <h4 class="name" id="auth"><span class="type-signature"></span>auth<span class="signature">(params, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
     
 
     
@@ -594,7 +597,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line560">line 560</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line583">line 583</a>
     </li></ul></dd>
     
 
@@ -623,7 +626,7 @@
 
         
 <div class="param-desc">
-    - Returns a promise if no callback is provided
+    Returns a Promise without a callback, otherwise undefined.
 </div>
 
 
@@ -635,6 +638,9 @@
     <dd>
         
 <span class="param-type">Promise</span>
+|
+
+<span class="param-type">undefined</span>
 
 
     </dd>
@@ -652,7 +658,7 @@
     
 
     
-    <h4 class="name" id="createCollection"><span class="type-signature"></span>createCollection<span class="signature">(subject_id, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise}</span></h4>
+    <h4 class="name" id="createCollection"><span class="type-signature"></span>createCollection<span class="signature">(subject_id, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
     
 
     
@@ -660,7 +666,8 @@
 
 
 <div class="description">
-    Creates or updates a subject in the authenticated user's collection.Requires a valid access token. Pass access_token to the constructor or call setAccessToken().
+    Creates or updates a subject in the authenticated user's collection.
+Requires a valid access token. Pass access_token to the constructor or call setAccessToken().
 </div>
 
 
@@ -1046,7 +1053,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line598">line 598</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line621">line 621</a>
     </li></ul></dd>
     
 
@@ -1075,7 +1082,7 @@
 
         
 <div class="param-desc">
-    - Returns a promise if no callback is provided
+    Returns a Promise without a callback, otherwise undefined.
 </div>
 
 
@@ -1087,6 +1094,9 @@
     <dd>
         
 <span class="param-type">Promise</span>
+|
+
+<span class="param-type">undefined</span>
 
 
     </dd>
@@ -1099,7 +1109,8 @@
 
     <h5>Example</h5>
     
-    <pre class="prettyprint"><code>const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });bgm.createCollection(211567, {status: 'do', rating: 10});</code></pre>
+    <pre class="prettyprint"><code>const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });
+bgm.createCollection(211567, {status: 'do', rating: 10});</code></pre>
 
 
 
@@ -1222,7 +1233,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line256">line 256</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line254">line 254</a>
     </li></ul></dd>
     
 
@@ -1251,7 +1262,8 @@
 
         
 <div class="param-desc">
-    Resolves to an array of <a href="module-bangumi.html#~CalendarDay">calendar days</a>.  With a callback, returns undefined and passes (error, days) to the callback.
+    Resolves to an array of <a href="module-bangumi.html#~CalendarDay">calendar days</a>.
+  With a callback, returns undefined and passes (error, days) to the callback.
 </div>
 
 
@@ -1291,7 +1303,8 @@
 
 
 <div class="description">
-    Retrieves the authenticated user's collection entry for a subject.Requires a valid access token. Pass access_token to the constructor or call setAccessToken().
+    Retrieves the authenticated user's collection entry for a subject.
+Requires a valid access token. Pass access_token to the constructor or call setAccessToken().
 </div>
 
 
@@ -1460,7 +1473,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line577">line 577</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line600">line 600</a>
     </li></ul></dd>
     
 
@@ -1516,7 +1529,8 @@
 
     <h5>Example</h5>
     
-    <pre class="prettyprint"><code>const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });bgm.fetchCollection(8).then(console.log).catch(console.error);</code></pre>
+    <pre class="prettyprint"><code>const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });
+bgm.fetchCollection(8).then(console.log).catch(console.error);</code></pre>
 
 
 
@@ -1526,7 +1540,7 @@
     
 
     
-    <h4 class="name" id="fetchEps"><span class="type-signature"></span>fetchEps<span class="signature">(subject_id, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise}</span></h4>
+    <h4 class="name" id="fetchEps"><span class="type-signature"></span>fetchEps<span class="signature">(subject_id, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
     
 
     
@@ -1672,7 +1686,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line397">line 397</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line419">line 419</a>
     </li></ul></dd>
     
 
@@ -1701,7 +1715,7 @@
 
         
 <div class="param-desc">
-    - Returns a promise if no callback is provided
+    Returns a Promise without a callback, otherwise undefined.
 </div>
 
 
@@ -1713,6 +1727,9 @@
     <dd>
         
 <span class="param-type">Promise</span>
+|
+
+<span class="param-type">undefined</span>
 
 
     </dd>
@@ -1730,7 +1747,7 @@
     
 
     
-    <h4 class="name" id="fetchProgress"><span class="type-signature"></span>fetchProgress<span class="signature">(username, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise}</span></h4>
+    <h4 class="name" id="fetchProgress"><span class="type-signature"></span>fetchProgress<span class="signature">(username, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
     
 
     
@@ -1738,7 +1755,8 @@
 
 
 <div class="description">
-    Retrieves watched episodes for a user, grouped by subject.Requires a valid access token. Pass access_token to the constructor or call setAccessToken().
+    Retrieves watched episodes for a user, grouped by subject.
+Requires a valid access token. Pass access_token to the constructor or call setAccessToken().
 </div>
 
 
@@ -1971,7 +1989,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line545">line 545</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line568">line 568</a>
     </li></ul></dd>
     
 
@@ -2000,7 +2018,7 @@
 
         
 <div class="param-desc">
-    - Returns a promise if no callback is provided
+    Returns a Promise without a callback, otherwise undefined.
 </div>
 
 
@@ -2012,6 +2030,9 @@
     <dd>
         
 <span class="param-type">Promise</span>
+|
+
+<span class="param-type">undefined</span>
 
 
     </dd>
@@ -2024,7 +2045,8 @@
 
     <h5>Example</h5>
     
-    <pre class="prettyprint"><code>const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
+    <pre class="prettyprint"><code>const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });
+bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
 
 
@@ -2034,7 +2056,7 @@
     
 
     
-    <h4 class="name" id="fetchSubject"><span class="type-signature"></span>fetchSubject<span class="signature">(subject_id, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;Subject>}</span></h4>
+    <h4 class="name" id="fetchSubject"><span class="type-signature"></span>fetchSubject<span class="signature">(subject_id, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;Subject>|undefined}</span></h4>
     
 
     
@@ -2272,7 +2294,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line384">line 384</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line406">line 406</a>
     </li></ul></dd>
     
 
@@ -2301,7 +2323,7 @@
 
         
 <div class="param-desc">
-    - Returns a promise that resolves to the subject details
+    Resolves to the subject details without a callback, otherwise returns undefined.
 </div>
 
 
@@ -2313,6 +2335,9 @@
     <dd>
         
 <span class="param-type">Promise.&lt;Subject></span>
+|
+
+<span class="param-type">undefined</span>
 
 
     </dd>
@@ -2330,7 +2355,7 @@
     
 
     
-    <h4 class="name" id="fetchSubjectEps"><span class="type-signature"></span>fetchSubjectEps<span class="signature">(subject_id, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise}</span></h4>
+    <h4 class="name" id="fetchSubjectEps"><span class="type-signature"></span>fetchSubjectEps<span class="signature">(subject_id, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
     
 
     
@@ -2474,7 +2499,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line409">line 409</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line431">line 431</a>
     </li></ul></dd>
     
 
@@ -2503,7 +2528,7 @@
 
         
 <div class="param-desc">
-    - Returns a promise if no callback is provided
+    Returns a Promise without a callback, otherwise undefined.
 </div>
 
 
@@ -2515,6 +2540,9 @@
     <dd>
         
 <span class="param-type">Promise</span>
+|
+
+<span class="param-type">undefined</span>
 
 
     </dd>
@@ -2537,7 +2565,7 @@
     
 
     
-    <h4 class="name" id="fetchUser"><span class="type-signature"></span>fetchUser<span class="signature">(username, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
+    <h4 class="name" id="fetchUser"><span class="type-signature"></span>fetchUser<span class="signature">(username, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;User>|undefined}</span></h4>
     
 
     
@@ -2545,7 +2573,7 @@
 
 
 <div class="description">
-    A GET method that gets target user's profile
+    Retrieves a public user profile without an access token.
 </div>
 
 
@@ -2610,7 +2638,7 @@
 
             
 
-            <td class="description last">Username or UID of the target user</td>
+            <td class="description last">Username or numeric user ID.</td>
         </tr>
 
     
@@ -2643,7 +2671,7 @@
 
             
 
-            <td class="description last">Optional callback function</td>
+            <td class="description last">Receives (error, user).</td>
         </tr>
 
     
@@ -2684,7 +2712,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line267">line 267</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line289">line 289</a>
     </li></ul></dd>
     
 
@@ -2713,7 +2741,8 @@
 
         
 <div class="param-desc">
-    - Returns a promise if no callback is provided
+    Resolves to the <a href="module-bangumi.html#~User">user profile</a>.
+  Returns undefined when a callback is provided.
 </div>
 
 
@@ -2724,7 +2753,7 @@
     </dt>
     <dd>
         
-<span class="param-type">Promise</span>
+<span class="param-type">Promise.&lt;User></span>
 |
 
 <span class="param-type">undefined</span>
@@ -2738,6 +2767,11 @@
 
 
 
+    <h5>Example</h5>
+    
+    <pre class="prettyprint"><code>bgm.fetchUser('sai').then(user => console.log(user.nickname)).catch(console.error);</code></pre>
+
+
 
         
             
@@ -2745,7 +2779,7 @@
     
 
     
-    <h4 class="name" id="fetchUserCollection"><span class="type-signature"></span>fetchUserCollection<span class="signature">(username, params, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise}</span></h4>
+    <h4 class="name" id="fetchUserCollection"><span class="type-signature"></span>fetchUserCollection<span class="signature">(username, params, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
     
 
     
@@ -3048,7 +3082,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line426">line 426</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line448">line 448</a>
     </li></ul></dd>
     
 
@@ -3077,7 +3111,7 @@
 
         
 <div class="param-desc">
-    - Returns a promise if no callback is provided
+    Returns a Promise without a callback, otherwise undefined.
 </div>
 
 
@@ -3089,6 +3123,9 @@
     <dd>
         
 <span class="param-type">Promise</span>
+|
+
+<span class="param-type">undefined</span>
 
 
     </dd>
@@ -3395,7 +3432,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line484">line 484</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line515">line 515</a>
     </li></ul></dd>
     
 
@@ -3461,7 +3498,7 @@
     
 
     
-    <h4 class="name" id="fetchUserCollectionsStatus"><span class="type-signature"></span>fetchUserCollectionsStatus<span class="signature">(username, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise}</span></h4>
+    <h4 class="name" id="fetchUserCollectionsStatus"><span class="type-signature"></span>fetchUserCollectionsStatus<span class="signature">(username, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
     
 
     
@@ -3641,7 +3678,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line503">line 503</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line530">line 530</a>
     </li></ul></dd>
     
 
@@ -3670,7 +3707,7 @@
 
         
 <div class="param-desc">
-    - Returns a promise if no callback is provided
+    Returns a Promise without a callback, otherwise undefined.
 </div>
 
 
@@ -3682,6 +3719,9 @@
     <dd>
         
 <span class="param-type">Promise</span>
+|
+
+<span class="param-type">undefined</span>
 
 
     </dd>
@@ -3879,7 +3919,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line142">line 142</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line136">line 136</a>
     </li></ul></dd>
     
 
@@ -4115,7 +4155,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line212">line 212</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line206">line 206</a>
     </li></ul></dd>
     
 
@@ -4176,7 +4216,7 @@
     
 
     
-    <h4 class="name" id="search"><span class="type-signature"></span>search<span class="signature">(keywords, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise}</span></h4>
+    <h4 class="name" id="search"><span class="type-signature"></span>search<span class="signature">(keywords, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
     
 
     
@@ -4513,7 +4553,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line526">line 526</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line549">line 549</a>
     </li></ul></dd>
     
 
@@ -4542,7 +4582,7 @@
 
         
 <div class="param-desc">
-    - Returns a promise if no callback is provided
+    Returns a Promise without a callback, otherwise undefined.
 </div>
 
 
@@ -4554,6 +4594,9 @@
     <dd>
         
 <span class="param-type">Promise</span>
+|
+
+<span class="param-type">undefined</span>
 
 
     </dd>
@@ -4850,7 +4893,8 @@
 
     <h5>Example</h5>
     
-    <pre class="prettyprint"><code>// Use Bluebird as the promise provider, so you can use features like .finally()bgm.setPromiseProvider(require('bluebird'));</code></pre>
+    <pre class="prettyprint"><code>// Use Bluebird as the promise provider, so you can use features like .finally()
+bgm.setPromiseProvider(require('bluebird'));</code></pre>
 
 
 
@@ -4860,7 +4904,7 @@
     
 
     
-    <h4 class="name" id="updateEpStatus"><span class="type-signature"></span>updateEpStatus<span class="signature">(ep_id, status, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise}</span></h4>
+    <h4 class="name" id="updateEpStatus"><span class="type-signature"></span>updateEpStatus<span class="signature">(ep_id, status, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
     
 
     
@@ -4868,7 +4912,8 @@
 
 
 <div class="description">
-    Updates the authenticated user's status for one or more episodes.Requires a valid access token. Pass access_token to the constructor or call setAccessToken().
+    Updates the authenticated user's status for one or more episodes.
+Requires a valid access token. Pass access_token to the constructor or call setAccessToken().
 </div>
 
 
@@ -5129,7 +5174,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line616">line 616</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line639">line 639</a>
     </li></ul></dd>
     
 
@@ -5158,7 +5203,7 @@
 
         
 <div class="param-desc">
-    - Returns a promise if no callback is provided
+    Returns a Promise without a callback, otherwise undefined.
 </div>
 
 
@@ -5170,6 +5215,9 @@
     <dd>
         
 <span class="param-type">Promise</span>
+|
+
+<span class="param-type">undefined</span>
 
 
     </dd>
@@ -5182,7 +5230,8 @@
 
     <h5>Example</h5>
     
-    <pre class="prettyprint"><code>const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });bgm.updateEpStatus(7036,'drop');</code></pre>
+    <pre class="prettyprint"><code>const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });
+bgm.updateEpStatus(7036,'drop');</code></pre>
 
 
 
@@ -5192,7 +5241,7 @@
     
 
     
-    <h4 class="name" id="updateWatchedEps"><span class="type-signature"></span>updateWatchedEps<span class="signature">(subject_id, params, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise}</span></h4>
+    <h4 class="name" id="updateWatchedEps"><span class="type-signature"></span>updateWatchedEps<span class="signature">(subject_id, params, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
     
 
     
@@ -5200,7 +5249,8 @@
 
 
 <div class="description">
-    Updates the authenticated user's episode or volume count for a subject.Requires a valid access token. Pass access_token to the constructor or call setAccessToken().
+    Updates the authenticated user's episode or volume count for a subject.
+Requires a valid access token. Pass access_token to the constructor or call setAccessToken().
 </div>
 
 
@@ -5459,7 +5509,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line635">line 635</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line658">line 658</a>
     </li></ul></dd>
     
 
@@ -5488,7 +5538,7 @@
 
         
 <div class="param-desc">
-    - Returns a promise if no callback is provided
+    Returns a Promise without a callback, otherwise undefined.
 </div>
 
 
@@ -5500,6 +5550,9 @@
     <dd>
         
 <span class="param-type">Promise</span>
+|
+
+<span class="param-type">undefined</span>
 
 
     </dd>
@@ -5512,7 +5565,8 @@
 
     <h5>Example</h5>
     
-    <pre class="prettyprint"><code>const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });bgm.updateWatchedEps(18462, {watched_eps: 10, watched_vols: 2});</code></pre>
+    <pre class="prettyprint"><code>const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });
+bgm.updateWatchedEps(18462, {watched_eps: 10, watched_vols: 2});</code></pre>
 
 
 
@@ -5538,7 +5592,7 @@
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Fri Dec 25 2026 12:44:27 GMT-0800 (GMT-08:00)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Fri Dec 25 2026 12:50:00 GMT-0800 (GMT-08:00)
 </footer>
 
 <script> prettyPrint(); </script>

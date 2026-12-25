@@ -105,12 +105,6 @@ Bangumi.prototype.setAccessToken = function(access_token) {
 
 
 Bangumi.prototype._get = function(url, params, callback) {
-  if (typeof params === 'function') {
-    callback = params;
-    params = {};
-  }
-
-
   if ( typeof callback !== 'function' ) {
     throw 'FAIL: INVALID CALLBACK.';
   }
@@ -168,6 +162,10 @@ Bangumi.prototype._get = function(url, params, callback) {
  * @returns {Promise|undefined} - Returns a promise if no callback is provided, otherwise undefined
  */
 Bangumi.prototype.get = function(url, params, callback) {
+  if (typeof params === 'function') {
+    callback = params;
+    params = {};
+  }
   const self = this;
   return utils.promiseOrCallback(callback, function(cb){
     self._get(url, params, cb);
@@ -175,10 +173,6 @@ Bangumi.prototype.get = function(url, params, callback) {
 };
 
 Bangumi.prototype._post = function(url, params, callback) {
-  if (typeof params === 'function') {
-    callback = params;
-    params = {};
-  }
 
   if ( typeof callback !== 'function' ) {
     throw 'FAIL: INVALID CALLBACK.';
@@ -238,6 +232,10 @@ Bangumi.prototype._post = function(url, params, callback) {
  */
 
 Bangumi.prototype.post = function(url, params, callback) {
+  if (typeof params === 'function') {
+    callback = params;
+    params = {};
+  }
   const self = this;
   return utils.promiseOrCallback(callback, function(cb){
     self._post(url, params, cb);
@@ -287,10 +285,34 @@ Bangumi.prototype.fetchCalendar = function(callback) {
 };
 
 /**
- * A GET method that gets target user's profile
- * @param {string|number} username - Username or UID of the target user
- * @param {function} [callback] - Optional callback function
- * @returns {Promise|undefined} - Returns a promise if no callback is provided
+ * User group IDs from the June 2018 Bangumi API specification.
+ * @typedef {1|2|3|4|5|8|9|10|11} UserGroup
+ * @description 1 = 管理员, 2 = Bangumi 管理猿, 3 = 天窗管理猿, 4 = 禁言用户,
+ *   5 = 禁止访问用户, 8 = 人物管理猿, 9 = 维基条目管理猿, 10 = 用户, 11 = 维基人.
+ */
+
+/**
+ * @typedef {Object} User
+ * @property {number} id - Numeric user ID.
+ * @property {string} url - Profile URL.
+ * @property {string} username - Username.
+ * @property {string} nickname - Display name.
+ * @property {Object} avatar - Avatar URLs by size.
+ * @property {string} avatar.large - Large avatar URL.
+ * @property {string} avatar.medium - Medium avatar URL.
+ * @property {string} avatar.small - Small avatar URL.
+ * @property {string} sign - Profile signature.
+ * @property {UserGroup} usergroup - {@link module:bangumi~UserGroup|User group ID}.
+ */
+
+/**
+ * Retrieves a public user profile without an access token.
+ * @param {string|number} username - Username or numeric user ID.
+ * @param {function} [callback] - Receives (error, user).
+ * @returns {Promise&lt;User>|undefined} Resolves to the {@link module:bangumi~User|user profile}.
+ *   Returns undefined when a callback is provided.
+ * @example
+ * bgm.fetchUser('sai').then(user => console.log(user.nickname)).catch(console.error);
  */
 Bangumi.prototype.fetchUser = function(username, callback){
   const url = '/user/' + username;
@@ -407,7 +429,7 @@ Bangumi.prototype.fetchUser = function(username, callback){
  * @param {Object} [params] - Optional parameters for the request
  * @param {string} [params.responseGroup] - Accepts [small|medium|large]
  * @param {function} [callback] - Optional callback function
- * @returns {Promise&lt;Subject>} - Returns a promise that resolves to the subject details
+ * @returns {Promise&lt;Subject>|undefined} Resolves to the subject details without a callback, otherwise returns undefined.
  */
 Bangumi.prototype.fetchSubject = function(subject_id, params, callback) {
   const url = '/subject/' + subject_id;
@@ -418,7 +440,7 @@ Bangumi.prototype.fetchSubject = function(subject_id, params, callback) {
  * A GET method that gets a list of episodes of a subject by subject id
  * @param {number} subject_id - ID of the target subject
  * @param {function} [callback] - Optional callback function
- * @returns {Promise} - Returns a promise if no callback is provided
+ * @returns {Promise|undefined} Returns a Promise without a callback, otherwise undefined.
  * @deprecated use fetchSubjectEps
  */
 
@@ -430,7 +452,7 @@ Bangumi.prototype.fetchEps = function(subject_id, callback){
  * A GET method that gets a list of episodes of a subject by subject id
  * @param {number} subject_id - ID of the target subject
  * @param {function} [callback] - Optional callback function
- * @returns {Promise} - Returns a promise if no callback is provided
+ * @returns {Promise|undefined} Returns a Promise without a callback, otherwise undefined.
  * @example
  * bgm.fetchSubjectEps(211567);
  */
@@ -447,7 +469,7 @@ Bangumi.prototype.fetchSubjectEps = function(subject_id, callback){
  * @param {string} [params.responseGroup] - Type of the collections, accepts [medium|small]
  * @param {string} [params.ids] - IDs of subjects the user wants to fetch, this is very poorly implemented at the moment
  * @param {function} [callback] - Optional callback function
- * @returns {Promise} - Returns a promise if no callback is provided
+ * @returns {Promise|undefined} Returns a Promise without a callback, otherwise undefined.
  * @example
  * bgm.fetchUserCollection(1, {cat:'all_watching', responseGroup: 'small'}).then(console.log)
  */
@@ -498,6 +520,15 @@ Bangumi.prototype.fetchUserCollection = function(username, params, callback){
  * @property {CollectionGroup[]} collects - {@link module:bangumi~CollectionGroup|Groups} by status. Some statuses may be absent.
  */
 
+function getCollectionOverview(client, url, params, callback) {
+  if (typeof params === 'function') {
+    callback = params;
+    params = {};
+  }
+  // These endpoints require an app ID. See https://github.com/bangumi/api/issues/24.
+  return client.get(url, utils.merge({app_id: nodeBangumiAppId}, params), callback);
+}
+
 /**
  * Retrieves a user's collection grouped by subject type and collection status.
  * @param {string|number} username - Username or UID of the target user
@@ -510,12 +541,8 @@ Bangumi.prototype.fetchUserCollection = function(username, params, callback){
  * bgm.fetchUserCollections('sai', 'real', {max_results: 1}).then(console.log).catch(console.error)
  */
 Bangumi.prototype.fetchUserCollections = function(username, subject_type, params, callback){
-  //note here using our appid due to an api bug: https://github.com/bangumi/api/issues/24
-  if(typeof params === 'object' &amp;&amp; !Object.prototype.hasOwnProperty.call(params, 'app_id')) params.app_id = nodeBangumiAppId;
-  if(typeof params === 'undefined') params = {app_id : nodeBangumiAppId};
-
   const url = '/user/' + username + '/collections' + (subject_type ? '/' : '') + subject_type;
-  return this.get(url, params, callback);
+  return getCollectionOverview(this, url, params, callback);
 };
 
 
@@ -524,17 +551,13 @@ Bangumi.prototype.fetchUserCollections = function(username, subject_type, params
  * @param {string|number} username - Username or UID of the target user
  * @param {object} [params] - Optional parameters for the request
  * @param {function} [callback] - Optional callback function
- * @returns {Promise} - Returns a promise if no callback is provided
+ * @returns {Promise|undefined} Returns a Promise without a callback, otherwise undefined.
  * @example
  * bgm.fetchUserCollectionsStatus('sai').then(console.log).catch(console.error)
  */
 Bangumi.prototype.fetchUserCollectionsStatus = function(username, params, callback){
-  //note here using our appid due to an api bug: https://github.com/bangumi/api/issues/24
-  if(typeof params === 'object' &amp;&amp; !Object.prototype.hasOwnProperty.call(params, 'app_id')) params.app_id = nodeBangumiAppId;
-  if(typeof params === 'undefined') params = {app_id : nodeBangumiAppId};
-
   const url = '/user/' + username + '/collections/status';
-  return this.get(url, params, callback);
+  return getCollectionOverview(this, url, params, callback);
 };
 
 
@@ -547,7 +570,7 @@ Bangumi.prototype.fetchUserCollectionsStatus = function(username, params, callba
  * @param {number} [params.start] - Result start index, used for paging
  * @param {number} [params.max_results] - The number of entries to return, max 25
  * @param {function} [callback] - Optional callback function
- * @returns {Promise} - Returns a promise if no callback is provided
+ * @returns {Promise|undefined} Returns a Promise without a callback, otherwise undefined.
  * @example
  * bgm.search('天元突破');
  */
@@ -565,7 +588,7 @@ Bangumi.prototype.search = function(keywords, params, callback){
  * @param {object} [params] - Optional parameters for the request
  * @param {number} [params.subject_id] - The ID of the subject the user wants to fetch progress for
  * @param {function} [callback] - Optional callback function
- * @returns {Promise} - Returns a promise if no callback is provided
+ * @returns {Promise|undefined} Returns a Promise without a callback, otherwise undefined.
  * @example
  * const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });
  * bgm.fetchProgress(1, {subject_id:899}).then(console.log);
@@ -581,7 +604,7 @@ Bangumi.prototype.fetchProgress = function(username, params, callback){
  * @param {string} params.username - Username or UID of the target user
  * @param {string} params.password - Password for the target user
  * @param {function} [callback] - Optional callback function
- * @returns {Promise} - Returns a promise if no callback is provided
+ * @returns {Promise|undefined} Returns a Promise without a callback, otherwise undefined.
  * @deprecated since version 1.0.0, newer version of api will use oauth.
  */
 
@@ -618,7 +641,7 @@ Bangumi.prototype.fetchCollection = function(subject_id, params, callback){
  * @param {number} [params.rating] - Star rating on the target subject, accepts [0~10]
  * @param {number} [params.privacy] - Privacy control of this action, accepts [0|1] (0.open, 1.private)
  * @param {function} [callback] - Optional callback function
- * @returns {Promise} - Returns a promise if no callback is provided
+ * @returns {Promise|undefined} Returns a Promise without a callback, otherwise undefined.
  * @example
  * const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });
  * bgm.createCollection(211567, {status: 'do', rating: 10});
@@ -636,7 +659,7 @@ Bangumi.prototype.createCollection = function(subject_id, params, callback){
  * @param {object} [params] - Optional parameters for the request
  * @param {string} [params.ep_id] - A list of episode IDs for batch processing, separated by comma
  * @param {function} [callback] - Optional callback function
- * @returns {Promise} - Returns a promise if no callback is provided
+ * @returns {Promise|undefined} Returns a Promise without a callback, otherwise undefined.
  * @example
  * const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });
  * bgm.updateEpStatus(7036,'drop');
@@ -655,7 +678,7 @@ Bangumi.prototype.updateEpStatus = function(ep_id, status, params, callback){
  * @param {string} params.watched_eps - The number of episodes the user currently has watched
  * @param {string} [params.watched_vols] - The number of volumes the user currently has watched
  * @param {function} [callback] - Optional callback function
- * @returns {Promise} - Returns a promise if no callback is provided
+ * @returns {Promise|undefined} Returns a Promise without a callback, otherwise undefined.
  * @example
  * const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });
  * bgm.updateWatchedEps(18462, {watched_eps: 10, watched_vols: 2});
@@ -680,7 +703,7 @@ Bangumi.prototype.updateWatchedEps = function(subject_id, params, callback){
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Fri Dec 25 2026 12:44:27 GMT-0800 (GMT-08:00)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Fri Dec 25 2026 12:50:00 GMT-0800 (GMT-08:00)
 </footer>
 
 <script> prettyPrint(); </script>

@@ -70,7 +70,7 @@ bgm.setAccessToken(your_token);
 	});
 
 ### Changelog
-Unreleased: `fetchCalendar(callback)` now returns `undefined` as documented. Calling `fetchCalendar()` without a callback still returns a Promise.
+Unreleased: API methods now return `undefined` when called with a callback, even when optional parameters are omitted. Calls without a callback still return a Promise.
 
 See [Releases](https://github.com/markni/node-bangumi/releases/)
 
