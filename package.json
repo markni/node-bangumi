@@ -7,7 +7,7 @@
     "lib": "lib"
   },
   "scripts": {
-    "test": "node tests/callbacks.js && node tests",
+    "test": "node tests/callbacks.js && node tests/request-paths.js && node tests/post.js && node tests/docs.js && node tests",
     "test:auth": "node --env-file=.env tests/authenticated.js",
     "fix": "eslint ./lib --fix",
     "docs": "jsdoc ./lib/bangumi.js -d ./docs --readme ./README.md"

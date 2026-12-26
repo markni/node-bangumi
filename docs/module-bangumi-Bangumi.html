@@ -94,7 +94,7 @@
             <td class="type">
             
                 
-<span class="param-type">Object</span>
+<span class="param-type">ClientOptions</span>
 
 
             
@@ -114,167 +114,7 @@
 
             
 
-            <td class="description last">Configuration options.
-                <h6>Properties</h6>
-                
-
-<table class="params">
-    <thead>
-    <tr>
-        
-        <th>Name</th>
-        
-
-        <th>Type</th>
-
-        
-        <th>Attributes</th>
-        
-
-        
-
-        <th class="last">Description</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    
-
-        <tr>
-            
-                <td class="name"><code>app_id</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">string</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">App ID used to identify the source (deprecated).</td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>access_token</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">string</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">Access token used to identify the user.</td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>protocol</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">string</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">HTTP protocol used for the API (e.g., 'http' or 'https').</td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>user_agent</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">string</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">Custom user agent. See <a href="https://github.com/bangumi/api/blob/master/docs-raw/user%2520agent.md">https://github.com/bangumi/api/blob/master/docs-raw/user%20agent.md</a> for more information.</td>
-        </tr>
-
-    
-    </tbody>
-</table>
-
-            </td>
+            <td class="description last"><a href="module-bangumi.html#~ClientOptions">Client configuration</a>.</td>
         </tr>
 
     
@@ -315,7 +155,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line17">line 17</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line42">line 42</a>
     </li></ul></dd>
     
 
@@ -379,7 +219,7 @@ const bgm = new Bangumi({
     
 
     
-    <h4 class="name" id="auth"><span class="type-signature"></span>auth<span class="signature">(params, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
+    <h4 class="name" id="auth"><span class="type-signature"></span>auth<span class="signature">(params, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;JsonValue>|undefined}</span></h4>
     
 
     
@@ -387,7 +227,7 @@ const bgm = new Bangumi({
 
 
 <div class="description">
-    A POST method that login user with username and password, and returns auth string
+    Calls the retired password login endpoint. Bangumi can return HTTP 410 Gone.
 </div>
 
 
@@ -431,7 +271,7 @@ const bgm = new Bangumi({
             <td class="type">
             
                 
-<span class="param-type">object</span>
+<span class="param-type">LegacyCredentials</span>
 
 
             
@@ -449,79 +289,7 @@ const bgm = new Bangumi({
 
             
 
-            <td class="description last">Parameters for the request
-                <h6>Properties</h6>
-                
-
-<table class="params">
-    <thead>
-    <tr>
-        
-        <th>Name</th>
-        
-
-        <th>Type</th>
-
-        
-
-        
-
-        <th class="last">Description</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    
-
-        <tr>
-            
-                <td class="name"><code>username</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">string</span>
-
-
-            
-            </td>
-
-            
-
-            
-
-            <td class="description last">Username or UID of the target user</td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>password</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">string</span>
-
-
-            
-            </td>
-
-            
-
-            
-
-            <td class="description last">Password for the target user</td>
-        </tr>
-
-    
-    </tbody>
-</table>
-
-            </td>
+            <td class="description last"><a href="module-bangumi.html#~LegacyCredentials">Deprecated login credentials</a>.</td>
         </tr>
 
     
@@ -583,7 +351,7 @@ const bgm = new Bangumi({
     
 
     
-        <dt class="important tag-deprecated">Deprecated:</dt><dd><ul class="dummy"><li>since version 1.0.0, newer version of api will use oauth.</li></ul></dd>
+        <dt class="important tag-deprecated">Deprecated:</dt><dd><ul class="dummy"><li>Since 1.0.0. Supply an OAuth access_token to the constructor or call setAccessToken().</li></ul></dd>
     
 
     
@@ -597,7 +365,7 @@ const bgm = new Bangumi({
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line583">line 583</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line841">line 841</a>
     </li></ul></dd>
     
 
@@ -626,7 +394,7 @@ const bgm = new Bangumi({
 
         
 <div class="param-desc">
-    Returns a Promise without a callback, otherwise undefined.
+    Resolves to the <a href="module-bangumi.html#~JsonValue">JSON response</a> without a callback, otherwise returns undefined.
 </div>
 
 
@@ -637,7 +405,7 @@ const bgm = new Bangumi({
     </dt>
     <dd>
         
-<span class="param-type">Promise</span>
+<span class="param-type">Promise.&lt;JsonValue></span>
 |
 
 <span class="param-type">undefined</span>
@@ -658,7 +426,7 @@ const bgm = new Bangumi({
     
 
     
-    <h4 class="name" id="createCollection"><span class="type-signature"></span>createCollection<span class="signature">(subject_id, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
+    <h4 class="name" id="createCollection"><span class="type-signature"></span>createCollection<span class="signature">(subject_id, params, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;Collection>|undefined}</span></h4>
     
 
     
@@ -742,7 +510,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
             <td class="type">
             
                 
-<span class="param-type">object</span>
+<span class="param-type">CollectionUpdate</span>
 
 
             
@@ -751,8 +519,6 @@ Requires a valid access token. Pass access_token to the constructor or call setA
             
                 <td class="attributes">
                 
-                    &lt;optional><br>
-                
 
                 
 
@@ -762,224 +528,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
 
             
 
-            <td class="description last">Optional parameters for the request
-                <h6>Properties</h6>
-                
-
-<table class="params">
-    <thead>
-    <tr>
-        
-        <th>Name</th>
-        
-
-        <th>Type</th>
-
-        
-        <th>Attributes</th>
-        
-
-        
-        <th>Default</th>
-        
-
-        <th class="last">Description</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    
-
-        <tr>
-            
-                <td class="name"><code>status</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">string</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-                <td class="default">
-                
-                    wish
-                
-                </td>
-            
-
-            <td class="description last">Accepts [wish|collect|do|on_hold|dropped]</td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>comment</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">string</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-                <td class="default">
-                
-                </td>
-            
-
-            <td class="description last">Comment on the target subject status update</td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>tags</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">string</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-                <td class="default">
-                
-                </td>
-            
-
-            <td class="description last">Tags on the target subject status update, separated by comma</td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>rating</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">number</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-                <td class="default">
-                
-                </td>
-            
-
-            <td class="description last">Star rating on the target subject, accepts [0~10]</td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>privacy</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">number</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-                <td class="default">
-                
-                </td>
-            
-
-            <td class="description last">Privacy control of this action, accepts [0|1] (0.open, 1.private)</td>
-        </tr>
-
-    
-    </tbody>
-</table>
-
-            </td>
+            <td class="description last"><a href="module-bangumi.html#~CollectionUpdate">Request options</a>.</td>
         </tr>
 
     
@@ -1053,7 +602,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line621">line 621</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line883">line 883</a>
     </li></ul></dd>
     
 
@@ -1082,7 +631,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
 
         
 <div class="param-desc">
-    Returns a Promise without a callback, otherwise undefined.
+    Resolves to the updated <a href="module-bangumi.html#~Collection">collection entry</a> unless a callback is supplied.
 </div>
 
 
@@ -1093,7 +642,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     </dt>
     <dd>
         
-<span class="param-type">Promise</span>
+<span class="param-type">Promise.&lt;Collection></span>
 |
 
 <span class="param-type">undefined</span>
@@ -1233,7 +782,7 @@ bgm.createCollection(211567, {status: 'do', rating: 10});</code></pre>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line254">line 254</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line376">line 376</a>
     </li></ul></dd>
     
 
@@ -1379,7 +928,10 @@ Requires a valid access token. Pass access_token to the constructor or call setA
             <td class="type">
             
                 
-<span class="param-type">object</span>
+<span class="param-type">RequestParams</span>
+|
+
+<span class="param-type">function</span>
 
 
             
@@ -1399,7 +951,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
 
             
 
-            <td class="description last">Optional parameters for the request</td>
+            <td class="description last"><a href="module-bangumi.html#~RequestParams">Optional query fields (none required by the legacy endpoint)</a>, or the callback when omitted.</td>
         </tr>
 
     
@@ -1473,7 +1025,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line600">line 600</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line858">line 858</a>
     </li></ul></dd>
     
 
@@ -1540,7 +1092,7 @@ bgm.fetchCollection(8).then(console.log).catch(console.error);</code></pre>
     
 
     
-    <h4 class="name" id="fetchEps"><span class="type-signature"></span>fetchEps<span class="signature">(subject_id, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
+    <h4 class="name" id="fetchEps"><span class="type-signature"></span>fetchEps<span class="signature">(subject_id, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;SubjectEpisodes>|undefined}</span></h4>
     
 
     
@@ -1548,7 +1100,7 @@ bgm.fetchCollection(8).then(console.log).catch(console.error);</code></pre>
 
 
 <div class="description">
-    A GET method that gets a list of episodes of a subject by subject id
+    Retrieves a subject and its episode list.
 </div>
 
 
@@ -1686,7 +1238,7 @@ bgm.fetchCollection(8).then(console.log).catch(console.error);</code></pre>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line419">line 419</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line529">line 529</a>
     </li></ul></dd>
     
 
@@ -1715,7 +1267,7 @@ bgm.fetchCollection(8).then(console.log).catch(console.error);</code></pre>
 
         
 <div class="param-desc">
-    Returns a Promise without a callback, otherwise undefined.
+    Resolves to the same subject as fetchSubjectEps unless a callback is supplied.
 </div>
 
 
@@ -1726,7 +1278,7 @@ bgm.fetchCollection(8).then(console.log).catch(console.error);</code></pre>
     </dt>
     <dd>
         
-<span class="param-type">Promise</span>
+<span class="param-type">Promise.&lt;SubjectEpisodes></span>
 |
 
 <span class="param-type">undefined</span>
@@ -1747,7 +1299,7 @@ bgm.fetchCollection(8).then(console.log).catch(console.error);</code></pre>
     
 
     
-    <h4 class="name" id="fetchProgress"><span class="type-signature"></span>fetchProgress<span class="signature">(username, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
+    <h4 class="name" id="fetchProgress"><span class="type-signature"></span>fetchProgress<span class="signature">(username, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;(Array.&lt;SubjectProgress>|SubjectProgress|null)>|undefined}</span></h4>
     
 
     
@@ -1755,7 +1307,8 @@ bgm.fetchCollection(8).then(console.log).catch(console.error);</code></pre>
 
 
 <div class="description">
-    Retrieves watched episodes for a user, grouped by subject.
+    Retrieves a user's episode progress. Without a subject filter the result is an array.
+With subject_id the result is one progress record or null if no progress is recorded.
 Requires a valid access token. Pass access_token to the constructor or call setAccessToken().
 </div>
 
@@ -1834,7 +1387,10 @@ Requires a valid access token. Pass access_token to the constructor or call setA
             <td class="type">
             
                 
-<span class="param-type">object</span>
+<span class="param-type">ProgressParams</span>
+|
+
+<span class="param-type">function</span>
 
 
             
@@ -1854,68 +1410,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
 
             
 
-            <td class="description last">Optional parameters for the request
-                <h6>Properties</h6>
-                
-
-<table class="params">
-    <thead>
-    <tr>
-        
-        <th>Name</th>
-        
-
-        <th>Type</th>
-
-        
-        <th>Attributes</th>
-        
-
-        
-
-        <th class="last">Description</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    
-
-        <tr>
-            
-                <td class="name"><code>subject_id</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">number</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">The ID of the subject the user wants to fetch progress for</td>
-        </tr>
-
-    
-    </tbody>
-</table>
-
-            </td>
+            <td class="description last"><a href="module-bangumi.html#~ProgressParams">Request options</a>, or the callback when omitted.</td>
         </tr>
 
     
@@ -1948,7 +1443,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
 
             
 
-            <td class="description last">Optional callback function</td>
+            <td class="description last">Receives (error, result), including (null, null) for missing progress.</td>
         </tr>
 
     
@@ -1989,7 +1484,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line568">line 568</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line822">line 822</a>
     </li></ul></dd>
     
 
@@ -2018,7 +1513,8 @@ Requires a valid access token. Pass access_token to the constructor or call setA
 
         
 <div class="param-desc">
-    Returns a Promise without a callback, otherwise undefined.
+    Resolves to the requested
+  <a href="module-bangumi.html#~SubjectProgress">progress</a> or returns undefined when a callback is supplied.
 </div>
 
 
@@ -2029,7 +1525,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     </dt>
     <dd>
         
-<span class="param-type">Promise</span>
+<span class="param-type">Promise.&lt;(Array.&lt;SubjectProgress>|SubjectProgress|null)></span>
 |
 
 <span class="param-type">undefined</span>
@@ -2046,7 +1542,9 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     <h5>Example</h5>
     
     <pre class="prettyprint"><code>const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });
-bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
+bgm.fetchProgress(1, {subject_id: 899}).then(progress => {
+  console.log(progress === null ? 'No progress recorded' : progress.eps);
+}).catch(console.error);</code></pre>
 
 
 
@@ -2139,7 +1637,10 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
             <td class="type">
             
                 
-<span class="param-type">Object</span>
+<span class="param-type">SubjectParams</span>
+|
+
+<span class="param-type">function</span>
 
 
             
@@ -2159,68 +1660,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
             
 
-            <td class="description last">Optional parameters for the request
-                <h6>Properties</h6>
-                
-
-<table class="params">
-    <thead>
-    <tr>
-        
-        <th>Name</th>
-        
-
-        <th>Type</th>
-
-        
-        <th>Attributes</th>
-        
-
-        
-
-        <th class="last">Description</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    
-
-        <tr>
-            
-                <td class="name"><code>responseGroup</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">string</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">Accepts [small|medium|large]</td>
-        </tr>
-
-    
-    </tbody>
-</table>
-
-            </td>
+            <td class="description last"><a href="module-bangumi.html#~SubjectParams">Request options</a>, or the callback when omitted.</td>
         </tr>
 
     
@@ -2294,7 +1734,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line406">line 406</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line516">line 516</a>
     </li></ul></dd>
     
 
@@ -2355,7 +1795,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     
 
     
-    <h4 class="name" id="fetchSubjectEps"><span class="type-signature"></span>fetchSubjectEps<span class="signature">(subject_id, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
+    <h4 class="name" id="fetchSubjectEps"><span class="type-signature"></span>fetchSubjectEps<span class="signature">(subject_id, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;SubjectEpisodes>|undefined}</span></h4>
     
 
     
@@ -2363,7 +1803,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
 
 <div class="description">
-    A GET method that gets a list of episodes of a subject by subject id
+    Retrieves a subject with its episodes in the eps array.
 </div>
 
 
@@ -2499,7 +1939,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line431">line 431</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line555">line 555</a>
     </li></ul></dd>
     
 
@@ -2528,7 +1968,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
         
 <div class="param-desc">
-    Returns a Promise without a callback, otherwise undefined.
+    Resolves to a <a href="module-bangumi.html#~SubjectEpisodes">subject with episodes</a> unless a callback is supplied.
 </div>
 
 
@@ -2539,7 +1979,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     </dt>
     <dd>
         
-<span class="param-type">Promise</span>
+<span class="param-type">Promise.&lt;SubjectEpisodes></span>
 |
 
 <span class="param-type">undefined</span>
@@ -2555,7 +1995,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
     <h5>Example</h5>
     
-    <pre class="prettyprint"><code>bgm.fetchSubjectEps(211567);</code></pre>
+    <pre class="prettyprint"><code>bgm.fetchSubjectEps(8).then(subject => console.log(subject.eps));</code></pre>
 
 
 
@@ -2712,7 +2152,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line289">line 289</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line408">line 408</a>
     </li></ul></dd>
     
 
@@ -2779,7 +2219,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     
 
     
-    <h4 class="name" id="fetchUserCollection"><span class="type-signature"></span>fetchUserCollection<span class="signature">(username, params, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
+    <h4 class="name" id="fetchUserCollection"><span class="type-signature"></span>fetchUserCollection<span class="signature">(username, params, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;Array.&lt;WatchingEntry>>|undefined}</span></h4>
     
 
     
@@ -2787,7 +2227,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
 
 <div class="description">
-    A GET method that gets details of user's collection by user id
+    Lists subjects a user is watching or reading.
 </div>
 
 
@@ -2865,7 +2305,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
             <td class="type">
             
                 
-<span class="param-type">object</span>
+<span class="param-type">WatchingParams</span>
 
 
             
@@ -2883,132 +2323,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
             
 
-            <td class="description last">Parameters for the request
-                <h6>Properties</h6>
-                
-
-<table class="params">
-    <thead>
-    <tr>
-        
-        <th>Name</th>
-        
-
-        <th>Type</th>
-
-        
-        <th>Attributes</th>
-        
-
-        
-
-        <th class="last">Description</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    
-
-        <tr>
-            
-                <td class="name"><code>cat</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">string</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">Type of the collections, accepts [watching|all_watching]</td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>responseGroup</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">string</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">Type of the collections, accepts [medium|small]</td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>ids</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">string</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">IDs of subjects the user wants to fetch, this is very poorly implemented at the moment</td>
-        </tr>
-
-    
-    </tbody>
-</table>
-
-            </td>
+            <td class="description last"><a href="module-bangumi.html#~WatchingParams">Request options</a>.</td>
         </tr>
 
     
@@ -3082,7 +2397,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line448">line 448</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line653">line 653</a>
     </li></ul></dd>
     
 
@@ -3111,7 +2426,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
         
 <div class="param-desc">
-    Returns a Promise without a callback, otherwise undefined.
+    Resolves to <a href="module-bangumi.html#~WatchingEntry">collection entries</a> unless a callback is supplied.
 </div>
 
 
@@ -3122,7 +2437,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     </dt>
     <dd>
         
-<span class="param-type">Promise</span>
+<span class="param-type">Promise.&lt;Array.&lt;WatchingEntry>></span>
 |
 
 <span class="param-type">undefined</span>
@@ -3277,7 +2592,10 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
             <td class="type">
             
                 
-<span class="param-type">object</span>
+<span class="param-type">CollectionOverviewParams</span>
+|
+
+<span class="param-type">function</span>
 
 
             
@@ -3297,68 +2615,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
             
 
-            <td class="description last">Optional parameters for the request
-                <h6>Properties</h6>
-                
-
-<table class="params">
-    <thead>
-    <tr>
-        
-        <th>Name</th>
-        
-
-        <th>Type</th>
-
-        
-        <th>Attributes</th>
-        
-
-        
-
-        <th class="last">Description</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    
-
-        <tr>
-            
-                <td class="name"><code>max_results</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">number</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">Upper limit of the amount of subjects the client can fetch (max 25)</td>
-        </tr>
-
-    
-    </tbody>
-</table>
-
-            </td>
+            <td class="description last"><a href="module-bangumi.html#~CollectionOverviewParams">Request options</a>, or the callback when omitted.</td>
         </tr>
 
     
@@ -3432,7 +2689,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line515">line 515</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line721">line 721</a>
     </li></ul></dd>
     
 
@@ -3498,7 +2755,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     
 
     
-    <h4 class="name" id="fetchUserCollectionsStatus"><span class="type-signature"></span>fetchUserCollectionsStatus<span class="signature">(username, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
+    <h4 class="name" id="fetchUserCollectionsStatus"><span class="type-signature"></span>fetchUserCollectionsStatus<span class="signature">(username, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;Array.&lt;CollectionStatistics>>|undefined}</span></h4>
     
 
     
@@ -3506,7 +2763,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
 
 <div class="description">
-    A GET method that gets overview of user's collection statics by username
+    Retrieves a user's collection statistics by subject type and status.
 </div>
 
 
@@ -3584,7 +2841,10 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
             <td class="type">
             
                 
-<span class="param-type">object</span>
+<span class="param-type">CollectionStatisticsParams</span>
+|
+
+<span class="param-type">function</span>
 
 
             
@@ -3604,7 +2864,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
             
 
-            <td class="description last">Optional parameters for the request</td>
+            <td class="description last"><a href="module-bangumi.html#~CollectionStatisticsParams">Request options</a>, or the callback when omitted.</td>
         </tr>
 
     
@@ -3678,7 +2938,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line530">line 530</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line749">line 749</a>
     </li></ul></dd>
     
 
@@ -3707,7 +2967,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
         
 <div class="param-desc">
-    Returns a Promise without a callback, otherwise undefined.
+    Resolves to <a href="module-bangumi.html#~CollectionStatistics">statistics by subject type</a> unless a callback is supplied.
 </div>
 
 
@@ -3718,7 +2978,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     </dt>
     <dd>
         
-<span class="param-type">Promise</span>
+<span class="param-type">Promise.&lt;Array.&lt;CollectionStatistics>></span>
 |
 
 <span class="param-type">undefined</span>
@@ -3744,7 +3004,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     
 
     
-    <h4 class="name" id="get"><span class="type-signature"></span>get<span class="signature">(url, params, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
+    <h4 class="name" id="get"><span class="type-signature"></span>get<span class="signature">(url, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;T>|undefined}</span></h4>
     
 
     
@@ -3827,7 +3087,10 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
             <td class="type">
             
                 
-<span class="param-type">object</span>
+<span class="param-type">RequestParams</span>
+|
+
+<span class="param-type">function</span>
 
 
             
@@ -3835,6 +3098,8 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
             
                 <td class="attributes">
+                
+                    &lt;optional><br>
                 
 
                 
@@ -3845,7 +3110,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
             
 
-            <td class="description last">Parameters used for GET query string</td>
+            <td class="description last"><a href="module-bangumi.html#~RequestParams">Query fields</a>, or the callback when omitted.</td>
         </tr>
 
     
@@ -3919,7 +3184,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line136">line 136</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line176">line 176</a>
     </li></ul></dd>
     
 
@@ -3948,7 +3213,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
         
 <div class="param-desc">
-    - Returns a promise if no callback is provided, otherwise undefined
+    Resolves to the requested type (default <a href="module-bangumi.html#~JsonValue">JSON value</a>) without a callback, otherwise returns undefined.
 </div>
 
 
@@ -3959,7 +3224,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     </dt>
     <dd>
         
-<span class="param-type">Promise</span>
+<span class="param-type">Promise.&lt;T></span>
 |
 
 <span class="param-type">undefined</span>
@@ -3980,7 +3245,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     
 
     
-    <h4 class="name" id="post"><span class="type-signature"></span>post<span class="signature">(url, params, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
+    <h4 class="name" id="post"><span class="type-signature"></span>post<span class="signature">(url, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;T>|undefined}</span></h4>
     
 
     
@@ -4063,7 +3328,10 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
             <td class="type">
             
                 
-<span class="param-type">object</span>
+<span class="param-type">RequestParams</span>
+|
+
+<span class="param-type">function</span>
 
 
             
@@ -4071,6 +3339,8 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
             
                 <td class="attributes">
+                
+                    &lt;optional><br>
                 
 
                 
@@ -4081,7 +3351,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
             
 
-            <td class="description last">Parameters used for POST body</td>
+            <td class="description last"><a href="module-bangumi.html#~RequestParams">Form fields</a>, or the callback when omitted.</td>
         </tr>
 
     
@@ -4155,7 +3425,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line206">line 206</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line251">line 251</a>
     </li></ul></dd>
     
 
@@ -4184,7 +3454,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
         
 <div class="param-desc">
-    - Returns a promise if no callback is provided
+    Resolves to the requested type (default <a href="module-bangumi.html#~JsonValue">JSON value</a>) without a callback, otherwise returns undefined.
 </div>
 
 
@@ -4195,7 +3465,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     </dt>
     <dd>
         
-<span class="param-type">Promise</span>
+<span class="param-type">Promise.&lt;T></span>
 |
 
 <span class="param-type">undefined</span>
@@ -4216,7 +3486,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     
 
     
-    <h4 class="name" id="search"><span class="type-signature"></span>search<span class="signature">(keywords, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
+    <h4 class="name" id="search"><span class="type-signature"></span>search<span class="signature">(keywords, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;SearchResult>|undefined}</span></h4>
     
 
     
@@ -4224,7 +3494,10 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
 
 <div class="description">
-    A GET method that searches and returns a list of subjects by keywords
+    Searches for subjects by keyword. When nothing matches, the server can return
+404 instead of an empty list. The Promise rejects or the callback receives the error.
+The legacy endpoint can return 404 for titles containing a slash, even when encoded.
+For example, try "Fate stay night" if "Fate/stay night" fails.
 </div>
 
 
@@ -4286,7 +3559,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
             
 
-            <td class="description last">Query string for search</td>
+            <td class="description last">Plain search text. The client URL-encodes it as one path segment.</td>
         </tr>
 
     
@@ -4299,7 +3572,10 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
             <td class="type">
             
                 
-<span class="param-type">object</span>
+<span class="param-type">SearchParams</span>
+|
+
+<span class="param-type">function</span>
 
 
             
@@ -4319,167 +3595,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
             
 
-            <td class="description last">Optional parameters for the request
-                <h6>Properties</h6>
-                
-
-<table class="params">
-    <thead>
-    <tr>
-        
-        <th>Name</th>
-        
-
-        <th>Type</th>
-
-        
-        <th>Attributes</th>
-        
-
-        
-
-        <th class="last">Description</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    
-
-        <tr>
-            
-                <td class="name"><code>responseGroup</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">string</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">Accepts [small|medium|large]</td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>type</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">number</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">Accepts [1|2|3|4|6] (1.book 2.anime 3.music 4.game 5.live action)</td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>start</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">number</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">Result start index, used for paging</td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>max_results</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">number</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">The number of entries to return, max 25</td>
-        </tr>
-
-    
-    </tbody>
-</table>
-
-            </td>
+            <td class="description last"><a href="module-bangumi.html#~SearchParams">Request options</a>, or the callback when omitted.</td>
         </tr>
 
     
@@ -4553,7 +3669,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line549">line 549</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line776">line 776</a>
     </li></ul></dd>
     
 
@@ -4582,7 +3698,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
 
         
 <div class="param-desc">
-    Returns a Promise without a callback, otherwise undefined.
+    Resolves to a <a href="module-bangumi.html#~SearchResult">page of results</a> unless a callback is supplied.
 </div>
 
 
@@ -4593,7 +3709,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     </dt>
     <dd>
         
-<span class="param-type">Promise</span>
+<span class="param-type">Promise.&lt;SearchResult></span>
 |
 
 <span class="param-type">undefined</span>
@@ -4720,7 +3836,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line74">line 74</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line95">line 95</a>
     </li></ul></dd>
     
 
@@ -4862,7 +3978,7 @@ bgm.fetchProgress(1, {subject_id:899}).then(console.log);</code></pre>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line64">line 64</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line85">line 85</a>
     </li></ul></dd>
     
 
@@ -4904,7 +4020,7 @@ bgm.setPromiseProvider(require('bluebird'));</code></pre>
     
 
     
-    <h4 class="name" id="updateEpStatus"><span class="type-signature"></span>updateEpStatus<span class="signature">(ep_id, status, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
+    <h4 class="name" id="updateEpStatus"><span class="type-signature"></span>updateEpStatus<span class="signature">(ep_id, status, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;UpdateStatus>|undefined}</span></h4>
     
 
     
@@ -4975,7 +4091,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
 
             
 
-            <td class="description last">ID of the target episode</td>
+            <td class="description last">Episode ID. For a batch, use the last ID in params.ep_id.</td>
         </tr>
 
     
@@ -4988,7 +4104,16 @@ Requires a valid access token. Pass access_token to the constructor or call setA
             <td class="type">
             
                 
-<span class="param-type">string</span>
+<span class="param-type">'watched'</span>
+|
+
+<span class="param-type">'queue'</span>
+|
+
+<span class="param-type">'drop'</span>
+|
+
+<span class="param-type">'remove'</span>
 
 
             
@@ -5006,7 +4131,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
 
             
 
-            <td class="description last">Accepts [watched|queue|drop|remove]</td>
+            <td class="description last">Episode status.</td>
         </tr>
 
     
@@ -5019,7 +4144,10 @@ Requires a valid access token. Pass access_token to the constructor or call setA
             <td class="type">
             
                 
-<span class="param-type">object</span>
+<span class="param-type">EpisodeUpdate</span>
+|
+
+<span class="param-type">function</span>
 
 
             
@@ -5039,68 +4167,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
 
             
 
-            <td class="description last">Optional parameters for the request
-                <h6>Properties</h6>
-                
-
-<table class="params">
-    <thead>
-    <tr>
-        
-        <th>Name</th>
-        
-
-        <th>Type</th>
-
-        
-        <th>Attributes</th>
-        
-
-        
-
-        <th class="last">Description</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    
-
-        <tr>
-            
-                <td class="name"><code>ep_id</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">string</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">A list of episode IDs for batch processing, separated by comma</td>
-        </tr>
-
-    
-    </tbody>
-</table>
-
-            </td>
+            <td class="description last"><a href="module-bangumi.html#~EpisodeUpdate">Request options</a>, or the callback when omitted.</td>
         </tr>
 
     
@@ -5174,7 +4241,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line639">line 639</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line912">line 912</a>
     </li></ul></dd>
     
 
@@ -5203,7 +4270,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
 
         
 <div class="param-desc">
-    Returns a Promise without a callback, otherwise undefined.
+    Resolves to the <a href="module-bangumi.html#~UpdateStatus">update status</a> unless a callback is supplied.
 </div>
 
 
@@ -5214,7 +4281,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     </dt>
     <dd>
         
-<span class="param-type">Promise</span>
+<span class="param-type">Promise.&lt;UpdateStatus></span>
 |
 
 <span class="param-type">undefined</span>
@@ -5241,7 +4308,7 @@ bgm.updateEpStatus(7036,'drop');</code></pre>
     
 
     
-    <h4 class="name" id="updateWatchedEps"><span class="type-signature"></span>updateWatchedEps<span class="signature">(subject_id, params, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise|undefined}</span></h4>
+    <h4 class="name" id="updateWatchedEps"><span class="type-signature"></span>updateWatchedEps<span class="signature">(subject_id, params, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;UpdateStatus>|undefined}</span></h4>
     
 
     
@@ -5250,6 +4317,8 @@ bgm.updateEpStatus(7036,'drop');</code></pre>
 
 <div class="description">
     Updates the authenticated user's episode or volume count for a subject.
+This legacy operation can reset later episode progress. Verify the resulting progress
+before retrying. Code 202 confirms acceptance only.
 Requires a valid access token. Pass access_token to the constructor or call setAccessToken().
 </div>
 
@@ -5325,7 +4394,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
             <td class="type">
             
                 
-<span class="param-type">object</span>
+<span class="param-type">ProgressUpdate</span>
 
 
             
@@ -5343,99 +4412,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
 
             
 
-            <td class="description last">Parameters for the request
-                <h6>Properties</h6>
-                
-
-<table class="params">
-    <thead>
-    <tr>
-        
-        <th>Name</th>
-        
-
-        <th>Type</th>
-
-        
-        <th>Attributes</th>
-        
-
-        
-
-        <th class="last">Description</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    
-
-        <tr>
-            
-                <td class="name"><code>watched_eps</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">string</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">The number of episodes the user currently has watched</td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>watched_vols</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">string</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">The number of volumes the user currently has watched</td>
-        </tr>
-
-    
-    </tbody>
-</table>
-
-            </td>
+            <td class="description last"><a href="module-bangumi.html#~ProgressUpdate">Request options</a>.</td>
         </tr>
 
     
@@ -5509,7 +4486,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line658">line 658</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line949">line 949</a>
     </li></ul></dd>
     
 
@@ -5538,7 +4515,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
 
         
 <div class="param-desc">
-    Returns a Promise without a callback, otherwise undefined.
+    Resolves to the <a href="module-bangumi.html#~UpdateStatus">update status</a> unless a callback is supplied.
 </div>
 
 
@@ -5549,7 +4526,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     </dt>
     <dd>
         
-<span class="param-type">Promise</span>
+<span class="param-type">Promise.&lt;UpdateStatus></span>
 |
 
 <span class="param-type">undefined</span>
@@ -5592,7 +4569,7 @@ bgm.updateWatchedEps(18462, {watched_eps: 10, watched_vols: 2});</code></pre>
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Fri Dec 25 2026 12:50:00 GMT-0800 (GMT-08:00)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Fri Dec 25 2026 22:16:09 GMT-0800 (GMT-08:00)
 </footer>
 
 <script> prettyPrint(); </script>

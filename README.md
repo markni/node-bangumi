@@ -23,9 +23,11 @@ bgm.fetchSubject(8).then(console.log).catch(console.error);
 
 The following methods require a valid access token:
 
-- `fetchProgress()` reads viewing progress.
+- `fetchProgress(username)` returns an array of progress records. With a filter such as `fetchProgress(username, {subject_id: 8})`, it returns one record or `null` if no progress is recorded.
 - `fetchCollection()` reads the signed-in user's collection entry for a subject.
 - `createCollection()`, `updateEpStatus()`, and `updateWatchedEps()` change the signed-in user's collection or progress.
+
+Use care with `updateWatchedEps()`. [Legacy updates can clear existing episode progress](https://github.com/bangumi/api/issues/158). A response code of 202 means the server accepted the request. Check `fetchProgress()` before retrying.
 
 Set the `BANGUMI_ACCESS_TOKEN` environment variable and pass it to the client:
 
@@ -36,6 +38,8 @@ bgm.fetchCollection(8).then(console.log).catch(console.error);
 ```
 
 ### How to get and refresh access token
+
+Bangumi retired password login. The deprecated `auth()` method can return HTTP 410 Gone. Use an OAuth access token instead.
 
 This library does not request or refresh tokens automatically. Follow [Bangumi's authentication guide](https://github.com/bangumi/api/blob/master/docs-raw/How-to-Auth.md) to obtain a token.
 
@@ -71,6 +75,15 @@ bgm.setAccessToken(your_token);
 
 ### Changelog
 Unreleased: API methods now return `undefined` when called with a callback, even when optional parameters are omitted. Calls without a callback still return a Promise.
+
+GET requests now pass through JSON `null` without throwing a `TypeError`. This affects filtered `fetchProgress()` calls for subjects with no recorded progress.
+
+Episode and progress updates now resolve for successful 2xx API codes even when the response includes an `error` message. API failures such as code 400 still reject the Promise or reach the callback as an error, even with HTTP 200.
+
+`search()` now encodes reserved characters in keywords. Pass plain text, including any slashes, question marks or hash signs.
+The legacy endpoint can still return 404 for a slash. Try replacing it with a space.
+
+GET query parameters are now encoded once. Pass comma-separated IDs such as `8,9` to `fetchUserCollection()`. The server can still return entries outside the requested IDs.
 
 See [Releases](https://github.com/markni/node-bangumi/releases/)
 
