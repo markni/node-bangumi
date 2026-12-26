@@ -44,6 +44,22 @@ const cases = [
   },
   {
     method: 'post', args: ['/test', {}], path: '/test', body: '',
+    response: {code: 0, data: {ok: true}}
+  },
+  {
+    method: 'post', args: ['/test', {}], path: '/test', body: '',
+    response: {code: '12345', data: {name: 'Example'}}
+  },
+  {
+    method: 'post', args: ['/test', {}], path: '/test', body: '',
+    response: {code: 404, data: 'record'}
+  },
+  {
+    method: 'post', args: ['/test', {}], path: '/test', body: '',
+    response: {code: '200', error: 'OK'}
+  },
+  {
+    method: 'post', args: ['/test', {}], path: '/test', body: '',
     response: {error: 'Unauthorized'}, failure: true
   },
   {

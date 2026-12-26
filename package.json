@@ -3,11 +3,16 @@
   "version": "1.2.1",
   "description": "A simple Node.js client library for Bangumi REST API.",
   "main": "index.js",
+  "files": [
+    "index.js",
+    "lib/"
+  ],
   "directories": {
     "lib": "lib"
   },
   "scripts": {
     "test": "node tests/callbacks.js && node tests/request-paths.js && node tests/post.js && node tests/docs.js && node tests",
+    "test:live": "node tests/live.js",
     "test:auth": "node --env-file=.env tests/authenticated.js",
     "fix": "eslint ./lib --fix",
     "docs": "jsdoc ./lib/bangumi.js -d ./docs --readme ./README.md"

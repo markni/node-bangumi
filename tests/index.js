@@ -1,11 +1,7 @@
-//Just a simple test for syntax error for now
-var assert = require('assert');
+const assert = require('node:assert/strict');
+const Bangumi = require('../');
+const {version} = require('../package.json');
 
-var Bangumi = require('../');
-var bgm = new Bangumi();
-
-assert(bgm && bgm.hasOwnProperty('options'));
-
-bgm.fetchSubject(8).catch(function (error) {
-  console.error(error);
-});
+const bgm = new Bangumi();
+assert.equal(Bangumi.VERSION, version);
+assert.ok(bgm.options.headers['User-Agent'].includes('node-bangumi/' + version + ' '));

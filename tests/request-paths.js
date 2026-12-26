@@ -48,6 +48,45 @@ try {
   const calls = [];
   client.fetchProgress(1, {subject_id: 9}, (err, data) => calls.push([err, data]));
   checks.push(Promise.resolve().then(() => assert.deepEqual(calls, [[null, null]])));
+
+  const custom = new Bangumi();
+  const expected = {results: 0, list: []};
+  const callback = () => {};
+  custom.get = (path, params, cb) => {
+    assert.equal(path, '/search/subject/天元 A/B?C#D');
+    assert.deepEqual(params, {type: 2});
+    assert.equal(cb, callback);
+    return expected;
+  };
+  assert.equal(custom.search('天元 A/B?C#D', {type: 2}, callback), expected);
+
+  const disconnected = new Error('connection refused');
+  const interrupted = new Error('response interrupted');
+  https.request = (options, respond) => {
+    const req = new EventEmitter();
+    req.write = () => {};
+    req.end = () => {
+      if (options.path === '/offline') {
+        req.emit('error', disconnected);
+        return;
+      }
+      const res = new EventEmitter();
+      res.setEncoding = () => {};
+      respond(res);
+      // A broken connection can signal failure on both streams.
+      res.emit('error', interrupted);
+      req.emit('error', disconnected);
+    };
+    return req;
+  };
+  for (const method of ['get', 'post']) {
+    checks.push(assert.rejects(client[method]('/offline', {}), err => err === disconnected));
+    for (const [path, firstError] of [['/offline', disconnected], ['/interrupted', interrupted]]) {
+      const failures = [];
+      client[method](path, {}, err => failures.push(err));
+      checks.push(Promise.resolve().then(() => assert.deepEqual(failures, [firstError])));
+    }
+  }
 } finally {
   https.request = request;
 }

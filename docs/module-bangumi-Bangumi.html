@@ -155,7 +155,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line42">line 42</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line41">line 41</a>
     </li></ul></dd>
     
 
@@ -365,7 +365,7 @@ const bgm = new Bangumi({
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line841">line 841</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line1057">line 1057</a>
     </li></ul></dd>
     
 
@@ -602,7 +602,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line883">line 883</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line1128">line 1128</a>
     </li></ul></dd>
     
 
@@ -659,7 +659,9 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     <h5>Example</h5>
     
     <pre class="prettyprint"><code>const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });
-bgm.createCollection(211567, {status: 'do', rating: 10});</code></pre>
+function startWatching(subjectId) {
+  return bgm.createCollection(subjectId, {status: 'do', rating: 10}).catch(console.error);
+}</code></pre>
 
 
 
@@ -782,7 +784,7 @@ bgm.createCollection(211567, {status: 'do', rating: 10});</code></pre>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line376">line 376</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line452">line 452</a>
     </li></ul></dd>
     
 
@@ -1025,7 +1027,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line858">line 858</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line1090">line 1090</a>
     </li></ul></dd>
     
 
@@ -1082,7 +1084,8 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     <h5>Example</h5>
     
     <pre class="prettyprint"><code>const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });
-bgm.fetchCollection(8).then(console.log).catch(console.error);</code></pre>
+// Choose a subject already in your collection.
+bgm.fetchCollection(Number(process.env.BANGUMI_SUBJECT_ID)).then(console.log).catch(console.error);</code></pre>
 
 
 
@@ -1238,7 +1241,7 @@ bgm.fetchCollection(8).then(console.log).catch(console.error);</code></pre>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line529">line 529</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line638">line 638</a>
     </li></ul></dd>
     
 
@@ -1484,7 +1487,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line822">line 822</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line1029">line 1029</a>
     </li></ul></dd>
     
 
@@ -1542,7 +1545,10 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     <h5>Example</h5>
     
     <pre class="prettyprint"><code>const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });
-bgm.fetchProgress(1, {subject_id: 899}).then(progress => {
+const subjectId = Number(process.env.BANGUMI_SUBJECT_ID);
+bgm.fetchCollection(subjectId).then(entry => {
+  return bgm.fetchProgress(entry.user.id, {subject_id: subjectId});
+}).then(progress => {
   console.log(progress === null ? 'No progress recorded' : progress.eps);
 }).catch(console.error);</code></pre>
 
@@ -1734,7 +1740,7 @@ bgm.fetchProgress(1, {subject_id: 899}).then(progress => {
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line516">line 516</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line616">line 616</a>
     </li></ul></dd>
     
 
@@ -1939,7 +1945,7 @@ bgm.fetchProgress(1, {subject_id: 899}).then(progress => {
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line555">line 555</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line677">line 677</a>
     </li></ul></dd>
     
 
@@ -1995,7 +2001,7 @@ bgm.fetchProgress(1, {subject_id: 899}).then(progress => {
 
     <h5>Example</h5>
     
-    <pre class="prettyprint"><code>bgm.fetchSubjectEps(8).then(subject => console.log(subject.eps));</code></pre>
+    <pre class="prettyprint"><code>bgm.fetchSubjectEps(8).then(subject => console.log(subject.eps)).catch(console.error);</code></pre>
 
 
 
@@ -2152,7 +2158,7 @@ bgm.fetchProgress(1, {subject_id: 899}).then(progress => {
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line408">line 408</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line493">line 493</a>
     </li></ul></dd>
     
 
@@ -2397,7 +2403,7 @@ bgm.fetchProgress(1, {subject_id: 899}).then(progress => {
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line653">line 653</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line786">line 786</a>
     </li></ul></dd>
     
 
@@ -2453,7 +2459,7 @@ bgm.fetchProgress(1, {subject_id: 899}).then(progress => {
 
     <h5>Example</h5>
     
-    <pre class="prettyprint"><code>bgm.fetchUserCollection(1, {cat:'all_watching', responseGroup: 'small'}).then(console.log)</code></pre>
+    <pre class="prettyprint"><code>bgm.fetchUserCollection(1, {cat: 'all_watching', responseGroup: 'small'}).then(console.log).catch(console.error);</code></pre>
 
 
 
@@ -2689,7 +2695,7 @@ bgm.fetchProgress(1, {subject_id: 899}).then(progress => {
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line721">line 721</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line872">line 872</a>
     </li></ul></dd>
     
 
@@ -2938,7 +2944,7 @@ bgm.fetchProgress(1, {subject_id: 899}).then(progress => {
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line749">line 749</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line915">line 915</a>
     </li></ul></dd>
     
 
@@ -3004,7 +3010,7 @@ bgm.fetchProgress(1, {subject_id: 899}).then(progress => {
     
 
     
-    <h4 class="name" id="get"><span class="type-signature"></span>get<span class="signature">(url, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;T>|undefined}</span></h4>
+    <h4 class="name" id="get"><span class="type-signature"></span>get<span class="signature">(url, params<span class="signature-attributes">opt</span>, callback<span class="signature-attributes">opt</span>, encodePath<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;T>|undefined}</span></h4>
     
 
     
@@ -3147,6 +3153,39 @@ bgm.fetchProgress(1, {subject_id: 899}).then(progress => {
         </tr>
 
     
+
+        <tr>
+            
+                <td class="name"><code>encodePath</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">function</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+
+            <td class="description last">Path encoder used by search to keep keywords in one segment.</td>
+        </tr>
+
+    
     </tbody>
 </table>
 
@@ -3184,7 +3223,7 @@ bgm.fetchProgress(1, {subject_id: 899}).then(progress => {
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line176">line 176</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line213">line 213</a>
     </li></ul></dd>
     
 
@@ -3425,7 +3464,7 @@ bgm.fetchProgress(1, {subject_id: 899}).then(progress => {
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line251">line 251</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line320">line 320</a>
     </li></ul></dd>
     
 
@@ -3669,7 +3708,7 @@ For example, try "Fate stay night" if "Fate/stay night" fails.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line776">line 776</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line957">line 957</a>
     </li></ul></dd>
     
 
@@ -3725,7 +3764,7 @@ For example, try "Fate stay night" if "Fate/stay night" fails.
 
     <h5>Example</h5>
     
-    <pre class="prettyprint"><code>bgm.search('天元突破');</code></pre>
+    <pre class="prettyprint"><code>bgm.search('天元突破').then(console.log).catch(console.error);</code></pre>
 
 
 
@@ -3836,7 +3875,7 @@ For example, try "Fate stay night" if "Fate/stay night" fails.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line95">line 95</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line94">line 94</a>
     </li></ul></dd>
     
 
@@ -3978,7 +4017,7 @@ For example, try "Fate stay night" if "Fate/stay night" fails.
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line85">line 85</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line84">line 84</a>
     </li></ul></dd>
     
 
@@ -4241,7 +4280,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line912">line 912</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line1177">line 1177</a>
     </li></ul></dd>
     
 
@@ -4298,7 +4337,9 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     <h5>Example</h5>
     
     <pre class="prettyprint"><code>const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });
-bgm.updateEpStatus(7036,'drop');</code></pre>
+function markWatched(episodeId) {
+  return bgm.updateEpStatus(episodeId, 'watched').catch(console.error);
+}</code></pre>
 
 
 
@@ -4486,7 +4527,7 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line949">line 949</a>
+        <a href="bangumi.js.html">bangumi.js</a>, <a href="bangumi.js.html#line1227">line 1227</a>
     </li></ul></dd>
     
 
@@ -4543,7 +4584,9 @@ Requires a valid access token. Pass access_token to the constructor or call setA
     <h5>Example</h5>
     
     <pre class="prettyprint"><code>const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });
-bgm.updateWatchedEps(18462, {watched_eps: 10, watched_vols: 2});</code></pre>
+function setEpisodeCount(subjectId, watchedCount) {
+  return bgm.updateWatchedEps(subjectId, {watched_eps: watchedCount}).catch(console.error);
+}</code></pre>
 
 
 
@@ -4569,7 +4612,7 @@ bgm.updateWatchedEps(18462, {watched_eps: 10, watched_vols: 2});</code></pre>
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Fri Dec 25 2026 22:16:09 GMT-0800 (GMT-08:00)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Fri Dec 25 2026 22:23:17 GMT-0800 (GMT-08:00)
 </footer>
 
 <script> prettyPrint(); </script>
