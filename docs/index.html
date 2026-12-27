@@ -2,33 +2,22 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Home - Documentation</title>
+    <title>JSDoc: Home</title>
 
-    <script src="scripts/prettify/prettify.js"></script>
-    <script src="scripts/prettify/lang-css.js"></script>
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
     <!--[if lt IE 9]>
       <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
     <![endif]-->
-    <link type="text/css" rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
     <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
     <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
 </head>
+
 <body>
 
-<input type="checkbox" id="nav-trigger" class="nav-trigger" />
-<label for="nav-trigger" class="navicon-button x">
-  <div class="navicon"></div>
-</label>
-
-<label for="nav-trigger" class="overlay"></label>
-
-<nav>
-    <li class="nav-link nav-home-link"><a href="index.html">Home</a></li><li class="nav-heading">Classes</li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html">Bangumi</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#auth">auth</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#createCollection">createCollection</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#fetchCalendar">fetchCalendar</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#fetchCollection">fetchCollection</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#fetchEps">fetchEps</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#fetchProgress">fetchProgress</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#fetchSubject">fetchSubject</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#fetchSubjectEps">fetchSubjectEps</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#fetchUser">fetchUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#fetchUserCollection">fetchUserCollection</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#fetchUserCollections">fetchUserCollections</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#fetchUserCollectionsStatus">fetchUserCollectionsStatus</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#get">get</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#post">post</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#search">search</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#setAccessToken">setAccessToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#setPromiseProvider">setPromiseProvider</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#updateEpStatus">updateEpStatus</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-bangumi-Bangumi.html#updateWatchedEps">updateWatchedEps</a></span></li><li class="nav-heading">Modules</li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-bangumi.html">bangumi</a></span></li>
-</nav>
-
 <div id="main">
-    
+
+    <h1 class="page-title">Home</h1>
 
     
 
@@ -37,6 +26,10 @@
     
 
 
+    <h3> </h3>
+
+
+
 
 
 
@@ -47,21 +40,45 @@
     
 
 
-    <section class="readme">
-        <article><p>A simple Node.js client library for legacy <a href="https://bgm.tv">Bangumi</a> <a href="https://github.com/bangumi/api/blob/master/open-api/api.yml">REST API</a>.</p>
+
+
+    <section>
+        <article><p>A simple Node.js client for the legacy <a href="https://bgm.tv">Bangumi</a> REST API. See the <a href="https://github.com/bangumi/api/blob/c4e53dff354ced0af57cd68c0be931814ca46be2/open-api/api.yml">June 2018 API specification</a> for the historical endpoint definitions.</p>
 <h2>Installation</h2>
 <pre><code>npm install bangumi --save
 </code></pre>
 <h2>Getting Started</h2>
-<h3>Setup API</h3>
-<pre><code>const Bangumi = require('bangumi');
-const bgm = new Bangumi({
-    access_token: &quot;fill in your access token here&quot;
-});
+<h3>Public requests</h3>
+<p>You can search, look up public subjects and user profiles, and fetch the calendar without an access token.</p>
+<pre class="prettyprint source lang-js"><code>const Bangumi = require('bangumi');
+const bgm = new Bangumi();
+bgm.fetchSubject(8).then(console.log).catch(console.error);
+</code></pre>
+<h3>Authenticated requests</h3>
+<p>The following methods require a valid access token:</p>
+<ul>
+<li><code>fetchProgress(username)</code> resolves to an array of progress records. With a <code>subject_id</code> filter, it resolves to one record or <code>null</code> if no progress is recorded.</li>
+<li><code>fetchCollection(subjectId)</code> reads the signed-in user's collection entry for a subject.</li>
+<li><code>createCollection()</code>, <code>updateEpStatus()</code>, and <code>updateWatchedEps()</code> change the signed-in user's collection or progress.</li>
+</ul>
+<p>Use care with <code>updateWatchedEps()</code>. <a href="https://github.com/bangumi/api/issues/158">Legacy updates can clear existing episode progress</a>. API code 202 confirms acceptance only. Check <code>fetchProgress(username, {subject_id: subjectId})</code> before retrying.</p>
+<p>Set <code>BANGUMI_ACCESS_TOKEN</code> in your environment and choose a <code>BANGUMI_SUBJECT_ID</code> already in your collection. This example checks whether that subject has recorded progress.</p>
+<pre class="prettyprint source lang-js"><code>const Bangumi = require('bangumi');
+const bgm = new Bangumi({ access_token: process.env.BANGUMI_ACCESS_TOKEN });
+const subjectId = Number(process.env.BANGUMI_SUBJECT_ID);
+
+async function checkProgress() {
+  const entry = await bgm.fetchCollection(subjectId);
+  const progress = await bgm.fetchProgress(entry.user.id, {subject_id: subjectId});
+  console.log(progress === null ? 'No progress recorded' : 'Progress found');
+}
+
+checkProgress().catch(() => console.error('Could not read collection or progress.'));
 </code></pre>
 <h3>How to get and refresh access token</h3>
-<p>This library currently does not handle token requests or renew. Please follow <a href="https://github.com/bangumi/api/blob/master/docs-raw/How-to-Auth.md">these steps</a> to get your valid token.</p>
-<p>Once you get a new token, it can be replaced live with</p>
+<p>Bangumi retired password login. The deprecated <code>auth()</code> method can return HTTP 410 Gone. Use an OAuth access token instead.</p>
+<p>This library does not request or refresh tokens automatically. Follow <a href="https://github.com/bangumi/api/blob/master/docs-raw/How-to-Auth.md">Bangumi's authentication guide</a> to obtain a token.</p>
+<p>To set or replace the token on an existing client, call <code>setAccessToken()</code>:</p>
 <pre class="prettyprint source"><code>bgm.setAccessToken(your_token);
 </code></pre>
 <h3>Examples of Usage</h3>
@@ -83,13 +100,32 @@ const bgm = new Bangumi({
 	start:1,
 	type:2
 },function(err, data){
+	if (err) return console.error(err);
 	console.log(JSON.stringify(data));
 });
 </code></pre>
+<h3>Local testing</h3>
+<p>From a checkout of this repository, run <code>npm ci</code> to install the development dependencies.</p>
+<ul>
+<li><code>npm test</code> runs the offline tests without credentials.</li>
+<li><code>npm run test:live</code> checks subject lookup, search, and the calendar without a token.</li>
+<li><code>npm run test:auth</code> reads your collection and progress on the live API. It requires Node.js 20.6 or newer to load <code>.env</code>.</li>
+</ul>
+<p>For the authenticated test, copy <code>.env.example</code> to <code>.env</code> in the repository root if you don't already have one. Set <code>BANGUMI_ACCESS_TOKEN</code> and choose a <code>BANGUMI_SUBJECT_ID</code> already in your collection. Keep the token in the ignored <code>.env</code> file and leave <code>.env.example</code> free of credentials.</p>
 <h3>Changelog</h3>
+<h4>1.3.0</h4>
+<ul>
+<li><code>get(url, params, callback, encodePath)</code> accepts an optional path encoder. It receives the path before the client appends query parameters. The default is <code>encodeURI</code>.</li>
+<li>API methods return <code>undefined</code> when called with a callback, even when optional parameters are omitted. Calls without a callback still return a Promise.</li>
+<li>GET requests report HTTP 4xx and 5xx responses as errors even when the JSON body has no <code>error</code> field. A successful filtered <code>fetchProgress()</code> request can return <code>null</code> when no progress is recorded.</li>
+<li>Episode and progress updates resolve for successful 2xx API codes even when the response includes an <code>error</code> message. API failures such as code 400 still reach the caller as errors, even with HTTP 200.</li>
+<li><code>search()</code> encodes reserved characters in plain-text keywords. The legacy endpoint can still return 404 for a slash. Try replacing it with a space.</li>
+<li>GET query parameters are encoded once. Pass comma-separated IDs such as <code>8,9</code> to <code>fetchUserCollection()</code>. The server can still return entries outside the requested IDs.</li>
+<li>Connection errors reach the callback or reject the Promise once, even if both request and response streams fail.</li>
+</ul>
 <p>See <a href="https://github.com/markni/node-bangumi/releases/">Releases</a></p>
 <h3>Documentation</h3>
-<p>See <a href="http://markni.github.io/node-bangumi/">documentation site</a> and <a href="https://github.com/bangumi/api">Bangumi API official docs</a></p></article>
+<p>See the <a href="https://markni.github.io/node-bangumi/">client documentation</a> and <a href="https://github.com/bangumi/api">Bangumi's current API documentation</a>.</p></article>
     </section>
 
 
@@ -99,13 +135,17 @@ const bgm = new Bangumi({
 
 </div>
 
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-bangumi.html">bangumi</a></li></ul><h3>Classes</h3><ul><li><a href="module-bangumi-Bangumi.html">Bangumi</a></li></ul>
+</nav>
+
 <br class="clear">
 
 <footer>
-    Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 3.6.7</a> on Sat Sep 28 2024 12:32:31 GMT-0700 (Pacific Daylight Time) using the Minami theme.
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sun Dec 27 2026 08:49:33 GMT-0800 (GMT-08:00)
 </footer>
 
-<script>prettyPrint();</script>
-<script src="scripts/linenumber.js"></script>
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
 </body>
 </html>

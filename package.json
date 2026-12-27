@@ -1,15 +1,21 @@
 {
   "name": "bangumi",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "A simple Node.js client library for Bangumi REST API.",
   "main": "index.js",
+  "files": [
+    "index.js",
+    "lib/"
+  ],
   "directories": {
     "lib": "lib"
   },
   "scripts": {
-    "test": "node tests",
+    "test": "node tests/callbacks.js && node tests/request-paths.js && node tests/post.js && node tests/docs.js && node tests",
+    "test:live": "node tests/live.js",
+    "test:auth": "node --env-file=.env tests/authenticated.js",
     "fix": "eslint ./lib --fix",
-    "docs": "npx jsdoc ./lib/bangumi.js -d ./docs -t node_modules/minami --readme ./README.md"
+    "docs": "jsdoc ./lib/bangumi.js -d ./docs --readme ./README.md"
   },
   "repository": {
     "type": "git",
@@ -27,8 +33,7 @@
   "homepage": "https://github.com/markni/node-bangumi#readme",
   "devDependencies": {
     "eslint": "^8.45.0",
-    "jsdoc": "^3.6.5",
-    "minami": "^1.2.3"
+    "jsdoc": "^4.0.5"
   },
   "engines": {
     "node": ">=16.0.0"
