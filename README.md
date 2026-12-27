@@ -87,22 +87,22 @@ bgm.setAccessToken(your_token);
 From a checkout of this repository, run `npm ci` to install the development dependencies.
 
 - `npm test` runs the offline tests without credentials.
-- `npm run test:live` makes a public request to `fetchSubject(8)` without a token.
+- `npm run test:live` checks subject lookup, search, and the calendar without a token.
 - `npm run test:auth` reads your collection and progress on the live API. It requires Node.js 20.6 or newer to load `.env`.
 
 For the authenticated test, copy `.env.example` to `.env` in the repository root if you don't already have one. Set `BANGUMI_ACCESS_TOKEN` and choose a `BANGUMI_SUBJECT_ID` already in your collection. Keep the token in the ignored `.env` file and leave `.env.example` free of credentials.
 
 ### Changelog
-Unreleased: API methods now return `undefined` when called with a callback, even when optional parameters are omitted. Calls without a callback still return a Promise.
 
-GET requests now pass through JSON `null` without throwing a `TypeError`. This affects filtered `fetchProgress()` calls for subjects with no recorded progress.
+#### 1.3.0
 
-Episode and progress updates now resolve for successful 2xx API codes even when the response includes an `error` message. API failures such as code 400 still reject the Promise or reach the callback as an error, even with HTTP 200.
-
-`search()` now encodes reserved characters in keywords. Pass plain text, including any slashes, question marks or hash signs.
-The legacy endpoint can still return 404 for a slash. Try replacing it with a space.
-
-GET query parameters are now encoded once. Pass comma-separated IDs such as `8,9` to `fetchUserCollection()`. The server can still return entries outside the requested IDs.
+- `get(url, params, callback, encodePath)` accepts an optional path encoder. It receives the path before the client appends query parameters. The default is `encodeURI`.
+- API methods return `undefined` when called with a callback, even when optional parameters are omitted. Calls without a callback still return a Promise.
+- GET requests report HTTP 4xx and 5xx responses as errors even when the JSON body has no `error` field. A successful filtered `fetchProgress()` request can return `null` when no progress is recorded.
+- Episode and progress updates resolve for successful 2xx API codes even when the response includes an `error` message. API failures such as code 400 still reach the caller as errors, even with HTTP 200.
+- `search()` encodes reserved characters in plain-text keywords. The legacy endpoint can still return 404 for a slash. Try replacing it with a space.
+- GET query parameters are encoded once. Pass comma-separated IDs such as `8,9` to `fetchUserCollection()`. The server can still return entries outside the requested IDs.
+- Connection errors reach the callback or reject the Promise once, even if both request and response streams fail.
 
 See [Releases](https://github.com/markni/node-bangumi/releases/)
 
