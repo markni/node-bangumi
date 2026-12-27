@@ -1,9 +1,8 @@
 const assert = require('node:assert/strict');
 const Bangumi = require('../');
 
-function verify(method, args, error) {
+function verify(method, args, error, response = {ok: true}) {
   const client = new Bangumi();
-  const response = {ok: true};
   client._get = client._post = function(url, params, callback) {
     if (method === 'fetchCalendar') assert.equal(url, '/calendar');
     if (method === 'fetchUserCollections' || method === 'fetchUserCollectionsStatus') {
@@ -37,6 +36,12 @@ const cases = [
 ];
 
 Promise.all(cases.map(([method, ...args]) => verify(method, args, null)).concat([
+  verify('search', ['empty'], null, {results: 0, list: []}),
+  verify('search', ['example'], null, {results: 1, list: [{id: 8}]}),
+  verify('search', ['error'], new Error('Search unavailable'), undefined),
+  verify('fetchCalendar', [], null, []),
+  verify('fetchCalendar', [], null, [{weekday: {id: 1}, items: [{id: 8}]}]),
+  verify('fetchCalendar', [], new Error('Calendar unavailable'), undefined),
   verify('get', ['/test'], new Error('GET failed')),
   verify('post', ['/test'], new Error('POST failed'))
 ])).catch(error => {
